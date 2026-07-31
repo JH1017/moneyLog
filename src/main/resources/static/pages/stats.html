@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MoneyLog — 통계</title>
+  <link rel="stylesheet" href="/css/common.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand__mark">MoneyLog</span>
+        <span class="brand__tag">한눈에 보는 가계부</span>
+      </div>
+
+      <nav class="nav" aria-label="주요 메뉴">
+        <a class="nav__link" data-nav href="/index.html">홈</a>
+        <a class="nav__link" data-nav href="/pages/transactions.html">내역</a>
+        <a class="nav__link" data-nav href="/pages/stats.html">통계</a>
+        <a class="nav__link" data-nav href="/pages/settings.html">설정</a>
+      </nav>
+
+      <div class="sidebar__footer">moneyLog · local</div>
+    </aside>
+
+    <main class="main">
+      <header class="page-header">
+        <div>
+          <h1 class="page-header__title">통계</h1>
+          <p class="page-header__desc">카테고리·기간별 지출을 한눈에 봅니다.</p>
+        </div>
+      </header>
+
+      <section class="panel">
+        <div class="empty-state">
+          <p class="empty-state__title">통계 화면 준비 중</p>
+          <p class="empty-state__desc">차트와 월별 비교는 이후 단계에서 구성합니다.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/js/common.js"></script>
+  <script>
+    window.MoneyLog.initContext().catch((err) => window.MoneyLog.toast(err.message));
+  </script>
+</body>
+</html>

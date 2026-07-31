@@ -1,10 +1,118 @@
 <!DOCTYPE html>
-<html>
+<html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <title>Money Log</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MoneyLog — 홈</title>
+  <link rel="stylesheet" href="/css/common.css">
+  <link rel="stylesheet" href="/css/home.css">
 </head>
 <body>
-<h1>Welcome to Money Log</h1>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand__mark">MoneyLog</span>
+        <span class="brand__tag">한눈에 보는 가계부</span>
+      </div>
+
+      <nav class="nav" aria-label="주요 메뉴">
+        <a class="nav__link" data-nav href="/index.html">홈</a>
+        <a class="nav__link" data-nav href="/pages/transactions.html">내역</a>
+        <a class="nav__link" data-nav href="/pages/stats.html">통계</a>
+        <a class="nav__link" data-nav href="/pages/settings.html">설정</a>
+      </nav>
+
+      <div class="sidebar__footer">moneyLog · 메모리 저장</div>
+    </aside>
+
+    <main class="main">
+      <header class="page-header">
+        <div>
+          <h1 class="page-header__title">월별 요약</h1>
+          <p class="page-header__desc">이월 잔액과 달력으로 한눈에 확인하세요.</p>
+        </div>
+        <div class="month-nav" aria-label="월 선택">
+          <button type="button" class="btn btn--ghost btn--icon" id="month-prev" aria-label="이전 달">‹</button>
+          <p class="month-nav__label" id="month-label">2026년 7월</p>
+          <button type="button" class="btn btn--ghost btn--icon" id="month-next" aria-label="다음 달">›</button>
+        </div>
+      </header>
+
+      <section class="hero-balance" aria-label="잔액 요약">
+        <p class="hero-balance__label">월말 잔액 <span class="hero-balance__sub">(이월 포함)</span></p>
+        <p class="hero-balance__value" id="summary-balance">0원</p>
+        <p class="hero-balance__meta" id="summary-meta">내역을 추가하면 여기에 반영됩니다.</p>
+      </section>
+
+      <section class="fun-save" id="fun-save" hidden aria-live="polite">
+        <p class="fun-save__eyebrow" id="fun-save-eyebrow">아끼기 성공</p>
+        <p class="fun-save__title" id="fun-save-title"></p>
+        <p class="fun-save__desc" id="fun-save-desc"></p>
+      </section>
+
+      <section class="stat-grid stat-grid--4" aria-label="수입 지출 요약">
+        <article class="stat-card">
+          <p class="stat-card__label">이월</p>
+          <p class="stat-card__value" id="summary-carry">0원</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat-card__label">이번 달 수입</p>
+          <p class="stat-card__value amount amount--income" id="summary-income">+0원</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat-card__label">이번 달 지출</p>
+          <p class="stat-card__value amount amount--expense" id="summary-expense">-0원</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat-card__label">거래 건수</p>
+          <p class="stat-card__value" id="summary-count">0건</p>
+        </article>
+      </section>
+
+      <section class="panel calendar-panel" aria-labelledby="calendar-title">
+        <div class="panel__head">
+          <h2 class="panel__title" id="calendar-title">달력</h2>
+          <p class="calendar-legend">
+            <span class="amount amount--expense">지출</span>
+            <span class="amount amount--income">수입</span>
+          </p>
+        </div>
+        <div class="panel__body">
+          <div class="cal-weekdays" aria-hidden="true">
+            <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
+          </div>
+          <div class="cal-grid" id="calendar-grid"></div>
+        </div>
+      </section>
+
+      <div class="home-grid">
+        <section class="panel" aria-labelledby="day-title">
+          <div class="panel__head">
+            <h2 class="panel__title" id="day-title">선택한 날짜</h2>
+          </div>
+          <ul class="tx-list" id="day-list"></ul>
+          <div class="empty-state" id="day-empty">
+            <p class="empty-state__title">날짜를 선택하세요</p>
+            <p class="empty-state__desc">달력에서 날짜를 누르면 그날 내역이 보입니다.</p>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="recent-title">
+          <div class="panel__head">
+            <h2 class="panel__title" id="recent-title">최근 내역</h2>
+            <a class="btn btn--ghost" href="/pages/transactions.html">전체 보기</a>
+          </div>
+          <ul class="tx-list" id="recent-list"></ul>
+          <div class="empty-state" id="recent-empty">
+            <p class="empty-state__title">아직 내역이 없습니다</p>
+            <p class="empty-state__desc">내역 메뉴에서 첫 거래를 추가해 보세요.</p>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/home.js"></script>
 </body>
 </html>

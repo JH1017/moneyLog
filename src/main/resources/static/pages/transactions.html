@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MoneyLog — 내역</title>
+  <link rel="stylesheet" href="/css/common.css">
+  <link rel="stylesheet" href="/css/transactions.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand__mark">MoneyLog</span>
+        <span class="brand__tag">한눈에 보는 가계부</span>
+      </div>
+
+      <nav class="nav" aria-label="주요 메뉴">
+        <a class="nav__link" data-nav href="/index.html">홈</a>
+        <a class="nav__link" data-nav href="/pages/transactions.html">내역</a>
+        <a class="nav__link" data-nav href="/pages/stats.html">통계</a>
+        <a class="nav__link" data-nav href="/pages/settings.html">설정</a>
+      </nav>
+
+      <div class="sidebar__footer">moneyLog · 메모리 저장</div>
+    </aside>
+
+    <main class="main">
+      <header class="page-header">
+        <div>
+          <h1 class="page-header__title">내역</h1>
+          <p class="page-header__desc">수입과 지출을 기록하고 관리합니다. (서버 재시작 시 초기화)</p>
+        </div>
+      </header>
+
+      <section class="panel form-panel" aria-labelledby="form-title">
+        <div class="panel__head">
+          <h2 class="panel__title" id="form-title">새 내역</h2>
+        </div>
+        <div class="panel__body">
+          <form class="tx-form" id="tx-form">
+            <div class="field field--full">
+              <span>구분</span>
+              <div class="type-toggle">
+                <div>
+                  <input type="radio" id="type-expense" name="type" value="EXPENSE" checked>
+                  <label for="type-expense" data-type="EXPENSE">지출</label>
+                </div>
+                <div>
+                  <input type="radio" id="type-income" name="type" value="INCOME">
+                  <label for="type-income" data-type="INCOME">수입</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="field field--full">
+              <label for="amount">금액</label>
+              <div class="amount-box">
+                <input
+                  id="amount"
+                  name="amount"
+                  type="text"
+                  inputmode="numeric"
+                  autocomplete="off"
+                  placeholder="0"
+                  required
+                >
+                <span class="amount-box__unit">원</span>
+              </div>
+              <div class="amount-chips" aria-label="빠른 금액 추가">
+                <button type="button" class="amount-chip" data-add="1000">+1,000</button>
+                <button type="button" class="amount-chip" data-add="5000">+5,000</button>
+                <button type="button" class="amount-chip" data-add="10000">+10,000</button>
+                <button type="button" class="amount-chip" data-add="50000">+50,000</button>
+                <button type="button" class="amount-chip" data-add="100000">+100,000</button>
+                <button type="button" class="amount-chip amount-chip--clear" data-clear>지우기</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="date">날짜</label>
+              <input id="date" name="date" type="date" required>
+            </div>
+
+            <div class="field">
+              <label for="title">내용</label>
+              <input id="title" name="title" type="text" maxlength="100" placeholder="예: 점심 — 김밥천국" required>
+            </div>
+
+            <div class="field">
+              <label for="category">카테고리</label>
+              <select id="category" name="category" required>
+                <option value="">선택하세요</option>
+              </select>
+              <p class="field-hint" id="category-hint">
+                카테고리가 없으면 <a href="/pages/settings.html">설정</a>에서 추가하세요.
+              </p>
+            </div>
+
+            <div class="form-actions">
+              <button type="reset" class="btn btn--ghost">초기화</button>
+              <button type="submit" class="btn">저장</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section class="panel search-panel" aria-labelledby="search-title">
+        <div class="panel__head">
+          <h2 class="panel__title" id="search-title">검색</h2>
+          <span class="search-count" id="search-count"></span>
+        </div>
+        <div class="panel__body">
+          <form class="search-form" id="search-form">
+            <div class="field field--grow">
+              <label for="search-q">키워드</label>
+              <input id="search-q" name="q" type="search" placeholder="내용 · 카테고리 검색" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="search-type">구분</label>
+              <select id="search-type" name="type">
+                <option value="">전체</option>
+                <option value="EXPENSE">지출</option>
+                <option value="INCOME">수입</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="search-category">카테고리</label>
+              <select id="search-category" name="category">
+                <option value="">전체</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="search-from">시작일</label>
+              <input id="search-from" name="from" type="date">
+            </div>
+            <div class="field">
+              <label for="search-to">종료일</label>
+              <input id="search-to" name="to" type="date">
+            </div>
+            <div class="search-actions">
+              <button type="submit" class="btn">검색</button>
+              <button type="button" class="btn btn--ghost" id="search-reset">초기화</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="list-title">
+        <div class="panel__head">
+          <h2 class="panel__title" id="list-title">검색 결과</h2>
+        </div>
+        <ul class="tx-list" id="tx-list"></ul>
+        <div class="empty-state" id="tx-empty" hidden>
+          <p class="empty-state__title">아직 내역이 없습니다</p>
+          <p class="empty-state__desc">위에서 첫 수입·지출을 추가해 보세요.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/transactions.js"></script>
+</body>
+</html>

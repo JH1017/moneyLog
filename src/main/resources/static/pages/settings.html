@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MoneyLog — 설정</title>
+  <link rel="stylesheet" href="/css/common.css">
+  <link rel="stylesheet" href="/css/transactions.css">
+  <link rel="stylesheet" href="/css/settings.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand__mark">MoneyLog</span>
+        <span class="brand__tag">한눈에 보는 가계부</span>
+      </div>
+
+      <nav class="nav" aria-label="주요 메뉴">
+        <a class="nav__link" data-nav href="/index.html">홈</a>
+        <a class="nav__link" data-nav href="/pages/transactions.html">내역</a>
+        <a class="nav__link" data-nav href="/pages/stats.html">통계</a>
+        <a class="nav__link" data-nav href="/pages/settings.html">설정</a>
+      </nav>
+
+      <div class="sidebar__footer">moneyLog · 메모리 저장</div>
+    </aside>
+
+    <main class="main">
+      <header class="page-header">
+        <div>
+          <h1 class="page-header__title">설정</h1>
+          <p class="page-header__desc">사용자 · 가계부 · 카테고리를 관리합니다.</p>
+        </div>
+      </header>
+
+      <section class="panel form-panel" id="profile-section" aria-labelledby="profile-title">
+        <div class="panel__head">
+          <h2 class="panel__title" id="profile-title">내 정보</h2>
+        </div>
+        <div class="panel__body">
+          <form class="tx-form" id="profile-form">
+            <div class="field">
+              <label for="profile-login-id">아이디</label>
+              <input id="profile-login-id" type="text" disabled>
+            </div>
+            <div class="field">
+              <label for="profile-name">닉네임</label>
+              <input id="profile-name" name="name" type="text" maxlength="40" required>
+            </div>
+            <div class="field field--full">
+              <label for="profile-password">새 비밀번호 (바꿀 때만 입력)</label>
+              <input id="profile-password" name="password" type="password" maxlength="40" placeholder="비워두면 유지">
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn">저장</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section class="panel form-panel" id="user-section" aria-labelledby="user-form-title" hidden>
+        <div class="panel__head">
+          <h2 class="panel__title" id="user-form-title">사용자 관리</h2>
+        </div>
+        <div class="panel__body">
+          <form class="tx-form" id="user-form">
+            <div class="field">
+              <label for="user-name">닉네임</label>
+              <input id="user-name" name="name" type="text" maxlength="40" placeholder="예: 와이프" required>
+            </div>
+            <div class="field">
+              <label for="user-login-id">로그인 아이디</label>
+              <input id="user-login-id" name="loginId" type="text" maxlength="40" placeholder="예: wife" required>
+            </div>
+            <div class="field">
+              <label for="user-password">비밀번호</label>
+              <input id="user-password" name="password" type="password" maxlength="40" placeholder="4자 이상" required>
+            </div>
+            <div class="field">
+              <label for="user-role">역할</label>
+              <select id="user-role" name="role">
+                <option value="MEMBER">멤버</option>
+                <option value="ADMIN">관리자</option>
+              </select>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn">사용자 추가</button>
+            </div>
+          </form>
+          <ul class="category-list" id="user-list"></ul>
+        </div>
+      </section>
+
+      <section class="panel form-panel" aria-labelledby="ledger-form-title">
+        <div class="panel__head">
+          <h2 class="panel__title" id="ledger-form-title">가계부</h2>
+        </div>
+        <div class="panel__body">
+          <form class="tx-form" id="ledger-form">
+            <div class="field">
+              <label for="ledger-name">이름</label>
+              <input id="ledger-name" name="name" type="text" maxlength="50" placeholder="예: 생활비" required>
+            </div>
+            <div class="field">
+              <label for="ledger-visibility">공개 범위</label>
+              <select id="ledger-visibility" name="visibility">
+                <option value="PRIVATE">PRIVATE · 개인</option>
+                <option value="PUBLIC">PUBLIC · 공통</option>
+              </select>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn">가계부 추가</button>
+            </div>
+          </form>
+          <p class="field-hint">PUBLIC(공통)은 관리자만 만들 수 있고, PRIVATE(개인)은 본인 전용입니다.</p>
+          <ul class="category-list" id="ledger-list"></ul>
+        </div>
+      </section>
+
+      <section class="panel form-panel" aria-labelledby="cat-form-title">
+        <div class="panel__head">
+          <h2 class="panel__title" id="cat-form-title">카테고리 추가</h2>
+        </div>
+        <div class="panel__body">
+          <form class="tx-form" id="category-form">
+            <div class="field field--full">
+              <span>구분</span>
+              <div class="type-toggle">
+                <div>
+                  <input type="radio" id="cat-type-expense" name="type" value="EXPENSE" checked>
+                  <label for="cat-type-expense" data-type="EXPENSE">지출</label>
+                </div>
+                <div>
+                  <input type="radio" id="cat-type-income" name="type" value="INCOME">
+                  <label for="cat-type-income" data-type="INCOME">수입</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="field field--full">
+              <label for="cat-name">카테고리 이름</label>
+              <input id="cat-name" name="name" type="text" maxlength="50" placeholder="예: 의료" required>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn">추가</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <div class="category-columns">
+        <section class="panel" aria-labelledby="expense-cat-title">
+          <div class="panel__head">
+            <h2 class="panel__title" id="expense-cat-title">지출 카테고리</h2>
+          </div>
+          <ul class="category-list" id="expense-list"></ul>
+          <div class="empty-state" id="expense-empty" hidden>
+            <p class="empty-state__title">지출 카테고리가 없습니다</p>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="income-cat-title">
+          <div class="panel__head">
+            <h2 class="panel__title" id="income-cat-title">수입 카테고리</h2>
+          </div>
+          <ul class="category-list" id="income-list"></ul>
+          <div class="empty-state" id="income-empty" hidden>
+            <p class="empty-state__title">수입 카테고리가 없습니다</p>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/settings.js"></script>
+</body>
+</html>
